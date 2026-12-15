@@ -5,7 +5,7 @@
     var fallback = document.getElementById("fallback");
     if (typeof Phaser === "undefined") {
       if (fallback) {
-        fallback.textContent = "Phaser tidak berhasil dimuat. Periksa koneksi internet untuk CDN Phaser, lalu muat ulang halaman.";
+        fallback.textContent = "Phaser tidak berhasil dimuat. Pastikan file js/vendor/phaser.min.js ikut terunggah di dalam ZIP, lalu muat ulang halaman.";
       }
       return;
     }

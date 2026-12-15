@@ -19,7 +19,7 @@ Proyek ini tidak membutuhkan Node.js atau proses build.
 
 ### Opsi 1 — buka langsung
 
-Buka `index.html` di browser modern yang terhubung ke internet. Phaser 3.60.0 dimuat dari CDN jsDelivr.
+Buka `index.html` di browser modern. Phaser 3.60.0 disertakan lokal di `js/vendor/phaser.min.js`, jadi game tidak membutuhkan koneksi internet (termasuk saat di-embed di itch.io).
 
 ### Opsi 2 — server statis lokal (disarankan)
 
