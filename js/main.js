@@ -26,6 +26,12 @@
           debug: false
         }
       },
+      loader: {
+        // Muat gambar lewat elemen HTMLImageElement (bukan XHR) supaya
+        // portrait/key art tetap terbaca saat index.html dibuka langsung
+        // lewat protokol file:// di Chrome, tidak hanya lewat server http.
+        imageLoadType: "HTMLImageElement"
+      },
       scene: [window.BootScene, window.MenuScene, window.GameScene, window.EndScene],
       render: {
         antialias: true,
