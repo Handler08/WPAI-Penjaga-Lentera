@@ -30,7 +30,16 @@
         // Muat gambar lewat elemen HTMLImageElement (bukan XHR) supaya
         // portrait/key art tetap terbaca saat index.html dibuka langsung
         // lewat protokol file:// di Chrome, tidak hanya lewat server http.
-        imageLoadType: "HTMLImageElement"
+        // Timeout per file mencegah satu aset yang menggantung memblokir
+        // BootScene selamanya (layar hijau diam).
+        imageLoadType: "HTMLImageElement",
+        timeout: 8000
+      },
+      audio: {
+        // Pakai HTML5 Audio (elemen <audio>) alih-alih WebAudio decode via
+        // XHR, supaya file musik/SFX tetap bisa dimuat dari file://.
+        // Sintesis Web Audio di GameAudio tetap menjadi fallback tersendiri.
+        disableWebAudio: true
       },
       scene: [window.BootScene, window.MenuScene, window.GameScene, window.EndScene],
       render: {
