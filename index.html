@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penjaga Lentera — Phaser Web Game</title>
+  <meta name="description" content="Game top-down 2D dengan Phaser: bantu Nara mengumpulkan tiga Api Roh dan menyalakan Pohon Penjaga." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+</head>
+<body>
+  <main id="game-shell" aria-label="Area permainan Penjaga Lentera">
+    <div id="game-container"></div>
+    <p id="fallback">Memuat Phaser... Jika permainan tidak muncul, periksa koneksi internet untuk CDN Phaser lalu muat ulang halaman.</p>
+  </main>
+
+  <script src="data/dialogues.js"></script>
+  <script src="js/systems/audio.js"></script>
+  <script src="js/systems/dialogue.js"></script>
+  <script src="js/scenes/BootScene.js"></script>
+  <script src="js/scenes/MenuScene.js"></script>
+  <script src="js/scenes/GameScene.js"></script>
+  <script src="js/scenes/EndScene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
