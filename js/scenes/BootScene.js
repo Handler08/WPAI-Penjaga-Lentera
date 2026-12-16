@@ -236,21 +236,32 @@
         missing[file.key] = true;
         console.warn("Aset opsional belum tersedia, memakai tekstur prosedural:", file.key);
       });
-      this.load.image("key-art", "assets/images/key-art.png");
-      this.load.image("portrait-nara", "assets/images/portrait-nara.png");
-      this.load.image("portrait-bimo", "assets/images/portrait-bimo.png");
-      this.load.image("portrait-sella", "assets/images/portrait-sella.png");
-      this.load.image("guardian-tree", "assets/images/guardian-tree.png");
-      this.load.audio("bgm", "assets/audio/bgm-forest-loop.mp3");
-      this.load.audio("sfx-pickup", "assets/audio/sfx-pickup.mp3");
-      this.load.audio("sfx-hurt", "assets/audio/sfx-hurt.mp3");
-      this.load.audio("sfx-pulse", "assets/audio/sfx-pulse.mp3");
-      this.load.audio("sfx-dialog", "assets/audio/sfx-dialog.mp3");
-      this.load.audio("sfx-success", "assets/audio/sfx-success.mp3");
-      this.load.audio("sfx-dash", "assets/audio/sfx-dash.mp3");
-      this.load.audio("sfx-denied", "assets/audio/sfx-denied.mp3");
-      this.load.audio("sfx-gate-burn", "assets/audio/sfx-gate-burn.mp3");
-      this.load.audio("sfx-shrine", "assets/audio/sfx-shrine.mp3");
+      // Saat dibuka lewat file:// (double-click index.html), request file
+      // biasa dibatasi browser. Gambar utama diambil dari data tertanam
+      // (js/data/assets-data.js), dan file audio dilewati: GameAudio akan
+      // memakai sintesis Web Audio sebagai fallback bunyinya.
+      var isFileProtocol = window.location.protocol === "file:";
+      var embedded = window.EMBEDDED_IMAGES || {};
+      function imageUrl(key, filename) {
+        return isFileProtocol && embedded[key] ? embedded[key] : "assets/images/" + filename;
+      }
+      this.load.image("key-art", imageUrl("key-art", "key-art.png"));
+      this.load.image("portrait-nara", imageUrl("portrait-nara", "portrait-nara.png"));
+      this.load.image("portrait-bimo", imageUrl("portrait-bimo", "portrait-bimo.png"));
+      this.load.image("portrait-sella", imageUrl("portrait-sella", "portrait-sella.png"));
+      this.load.image("guardian-tree", imageUrl("guardian-tree", "guardian-tree.png"));
+      if (!isFileProtocol) {
+        this.load.audio("bgm", "assets/audio/bgm-forest-loop.mp3");
+        this.load.audio("sfx-pickup", "assets/audio/sfx-pickup.mp3");
+        this.load.audio("sfx-hurt", "assets/audio/sfx-hurt.mp3");
+        this.load.audio("sfx-pulse", "assets/audio/sfx-pulse.mp3");
+        this.load.audio("sfx-dialog", "assets/audio/sfx-dialog.mp3");
+        this.load.audio("sfx-success", "assets/audio/sfx-success.mp3");
+        this.load.audio("sfx-dash", "assets/audio/sfx-dash.mp3");
+        this.load.audio("sfx-denied", "assets/audio/sfx-denied.mp3");
+        this.load.audio("sfx-gate-burn", "assets/audio/sfx-gate-burn.mp3");
+        this.load.audio("sfx-shrine", "assets/audio/sfx-shrine.mp3");
+      }
       this.missingAssets = missing;
     }
 
