@@ -103,3 +103,4 @@ https://youtube.com/playlist?list=PLN4uT99lrw9U
 
 - Video tutorial (playlist): https://youtube.com/playlist?list=PLN4uT99lrw9U
 - Source code: https://github.com/Handler08/WPAI-Penjaga-Lentera
+- Main di browser (itch.io): https://nephren8.itch.io/penjaga-lentera
