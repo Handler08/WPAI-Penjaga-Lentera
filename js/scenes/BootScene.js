@@ -237,20 +237,19 @@
         console.warn("Aset opsional belum tersedia, memakai tekstur prosedural:", file.key);
       });
       // Saat dibuka lewat file:// (double-click index.html), request file
-      // biasa dibatasi browser. Gambar utama diambil dari data tertanam
-      // (js/data/assets-data.js), dan file audio dilewati: GameAudio akan
-      // memakai sintesis Web Audio sebagai fallback bunyinya.
-      var isFileProtocol = window.location.protocol === "file:";
-      var embedded = window.EMBEDDED_IMAGES || {};
-      function imageUrl(key, filename) {
-        return isFileProtocol && embedded[key] ? embedded[key] : "assets/images/" + filename;
-      }
-      this.load.image("key-art", imageUrl("key-art", "key-art.png"));
-      this.load.image("portrait-nara", imageUrl("portrait-nara", "portrait-nara.png"));
-      this.load.image("portrait-bimo", imageUrl("portrait-bimo", "portrait-bimo.png"));
-      this.load.image("portrait-sella", imageUrl("portrait-sella", "portrait-sella.png"));
-      this.load.image("guardian-tree", imageUrl("guardian-tree", "guardian-tree.png"));
-      if (!isFileProtocol) {
+      // biasa dibatasi browser dan loader Phaser bisa menggantung. Karena
+      // itu mode file:// tidak memakai antrean loader sama sekali: gambar
+      // utama didaftarkan langsung dari data tertanam di create() lewat
+      // textures.addBase64 (loader HTMLImageElement Phaser memang menolak
+      // data URI), dan file audio dilewati sehingga GameAudio memakai
+      // sintesis Web Audio sebagai fallback bunyinya.
+      this.isFileProtocol = window.location.protocol === "file:";
+      if (!this.isFileProtocol) {
+        this.load.image("key-art", "assets/images/key-art.png");
+        this.load.image("portrait-nara", "assets/images/portrait-nara.png");
+        this.load.image("portrait-bimo", "assets/images/portrait-bimo.png");
+        this.load.image("portrait-sella", "assets/images/portrait-sella.png");
+        this.load.image("guardian-tree", "assets/images/guardian-tree.png");
         this.load.audio("bgm", "assets/audio/bgm-forest-loop.mp3");
         this.load.audio("sfx-pickup", "assets/audio/sfx-pickup.mp3");
         this.load.audio("sfx-hurt", "assets/audio/sfx-hurt.mp3");
@@ -267,6 +266,17 @@
 
     create() {
       makeTextures(this);
+      if (this.isFileProtocol && window.EMBEDDED_IMAGES) {
+        var embedded = window.EMBEDDED_IMAGES;
+        var self = this;
+        Object.keys(embedded).forEach(function (key) {
+          self.textures.addBase64(key, embedded[key]);
+        });
+        this.time.delayedCall(600, function () {
+          this.scene.start("MenuScene");
+        }, null, this);
+        return;
+      }
       this.scene.start("MenuScene");
     }
   }
