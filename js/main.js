@@ -52,6 +52,9 @@
     window.__penjagaLenteraGame = game;
     game.events.once("ready", function () {
       if (fallback) fallback.remove();
+      // Ukuran iframe itch.io kadang baru final setelah game boot; paksa
+      // Scale Manager mengukur ulang wadahnya agar canvas tidak terpotong.
+      if (game.scale) game.scale.refresh();
     });
   });
 })();
