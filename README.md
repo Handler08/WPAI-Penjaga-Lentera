@@ -79,7 +79,7 @@ Game memuat file berikut dari `assets/images/`:
 - `portrait-sella.png`
 - `guardian-tree.png`
 
-File-file tersebut saat ini dihasilkan secara prosedural oleh `tools/generate_procedural_art.py` (jalankan `python tools/generate_procedural_art.py` untuk membuatnya ulang) karena generator gambar bawaan sesi tidak dapat dipakai tanpa saldo. Apabila file tersebut belum ada, game tetap memakai tekstur prosedural yang digambar oleh kode Phaser sebagai fallback. Prompt siap pakai untuk menghasilkan ulang aset yang sama dengan model gambar terdapat di `docs/PROMPT_LOG.md`; file hasil model dapat menimpa PNG prosedural dengan nama yang sama tanpa mengubah kode.
+File-file tersebut saat ini dihasilkan secara prosedural dengan Python/Pillow karena generator gambar bawaan sesi tidak dapat dipakai tanpa saldo. Apabila file tersebut belum ada, game tetap memakai tekstur prosedural yang digambar oleh kode Phaser sebagai fallback. Prompt siap pakai untuk menghasilkan ulang aset yang sama dengan model gambar terdapat di `docs/PROMPT_LOG.md`; file hasil model dapat menimpa PNG prosedural dengan nama yang sama tanpa mengubah kode.
 
 ## Video Tutorial
 

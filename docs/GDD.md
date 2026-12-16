@@ -61,7 +61,7 @@ Pemain adalah Penjaga Lentera. Hutan kehilangan cahayanya karena tiga Api Roh te
 
 ## Arah visual dan audio
 
-Visual memakai gaya storybook yang hangat: hijau teal untuk hutan dan kuning amber untuk cahaya lentera. Build ini memuat PNG key art, portrait NPC, dan Pohon Penjaga yang dihasilkan secara prosedural oleh `tools/generate_procedural_art.py`; apabila file tersebut tidak ada, game memakai tekstur prosedural dari kode Phaser sebagai fallback. File hasil model gambar dapat menimpa PNG tersebut dengan nama yang sama agar langsung dipakai oleh game.
+Visual memakai gaya storybook yang hangat: hijau teal untuk hutan dan kuning amber untuk cahaya lentera. Build ini memuat PNG key art, portrait NPC, dan Pohon Penjaga yang dihasilkan secara prosedural dengan Python/Pillow; apabila file tersebut tidak ada, game memakai tekstur prosedural dari kode Phaser sebagai fallback. File hasil model gambar dapat menimpa PNG tersebut dengan nama yang sama agar langsung dipakai oleh game.
 
 Audio pada build ini memakai file musik latar dan SFX di `assets/audio/` (musik loop hutan, dialog blip, pickup, hurt, pulse lentera, dash, gate terbakar, prasasti, dan success cue), dengan sintesis Web Audio API sebagai fallback bila file tidak tersedia. Lisensi file dicatat terpisah di Prompt Log Book.
 

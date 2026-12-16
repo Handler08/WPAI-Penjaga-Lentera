@@ -8,7 +8,7 @@ Dokumen ini adalah sumber untuk Prompt Log Book PDF 3–5 halaman. Bagian yang b
 |---|---|---|
 | Narrative & dialogues | LLM coding assistant | Dialog dan quest diterapkan di `data/dialogues.js` |
 | Code assistant | LLM coding assistant | Scene, sistem quest/dialog, musuh, HUD, dan audio diterapkan |
-| Visual assets | Prompt pack untuk image generator + PNG prosedural dari Pillow (`tools/generate_procedural_art.py`) | PNG prosedural sudah terintegrasi dan terverifikasi di browser; prompt tetap disiapkan untuk regenerasi dengan model gambar |
+| Visual assets | Prompt pack untuk image generator + PNG prosedural dari Pillow (script Python) | PNG prosedural sudah terintegrasi dan terverifikasi di browser; prompt tetap disiapkan untuk regenerasi dengan model gambar |
 | Audio & atmosphere | File BGM/SFX hasil generator (dari prompt pack `docs/AUDIO_PROMPTS.md`) + Web Audio API sebagai fallback | 10 file di `assets/audio/` terintegrasi per event; sintesis tetap dipakai bila file tidak ada |
 
 ## Prompt visual
@@ -29,7 +29,7 @@ Dokumen ini adalah sumber untuk Prompt Log Book PDF 3–5 halaman. Bagian yang b
 - Gunakan sebagai latar menu dengan overlay.
 - Simpan sebagai `assets/images/key-art.png`.
 
-Catatan proses: percobaan generate melalui tool bawaan sesi ini gagal dua kali. Model default (Nano Banana) dan Seedream 5.5 yang dipilih dari katalog sama-sama ditolak karena provider OpenCode tetap menagih saldo yang kosong, sedangkan provider `opencode-go` yang sedang dipakai tidak memiliki model image. Sebagai jalan keluar, kelima PNG di atas dihasilkan secara prosedural dengan script Pillow `tools/generate_procedural_art.py` dan sudah terverifikasi tampil di menu, dialog, dan dunia game tanpa error 404. Prompt di atas tetap disiapkan agar aset dapat dihasilkan ulang dengan model gambar yang aktif, lalu file tersebut langsung terbaca oleh game.
+Catatan proses: percobaan generate melalui tool bawaan sesi ini gagal dua kali. Model default (Nano Banana) dan Seedream 5.5 yang dipilih dari katalog sama-sama ditolak karena provider OpenCode tetap menagih saldo yang kosong, sedangkan provider `opencode-go` yang sedang dipakai tidak memiliki model image. Sebagai jalan keluar, kelima PNG di atas dihasilkan secara prosedural dengan script Python/Pillow dan sudah terverifikasi tampil di menu, dialog, dan dunia game tanpa error 404. Prompt di atas tetap disiapkan agar aset dapat dihasilkan ulang dengan model gambar yang aktif, lalu file tersebut langsung terbaca oleh game.
 
 ### Portrait Nara
 
